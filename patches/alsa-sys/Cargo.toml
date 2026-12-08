@@ -1,0 +1,24 @@
+[package]
+edition = "2021"
+name = "alsa-sys"
+version = "0.4.0"
+authors = [
+    "Pierre Krieger <pierre.krieger1708@gmail.com>",
+    "David Henningsson <coding@diwic.se>",
+]
+build = "build.rs"
+links = "alsa"
+description = "FFI bindings for the ALSA project (Advanced Linux Sound Architecture)"
+license = "MIT"
+repository = "https://github.com/diwic/alsa-sys"
+
+[lib]
+name = "alsa_sys"
+path = "src/lib.rs"
+doctest = false
+
+[dependencies]
+libc = "0.2.178"
+
+[build-dependencies]
+pkg-config = "0.3.7"

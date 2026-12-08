@@ -37,3 +37,9 @@ tokenizers = { version = "0.23", default-features = false, features = ["fancy-re
 
 [dev-dependencies]
 tempfile = "3"
+
+# Temporary: install ALSA during alsa-sys build on CI when the workflow apt
+# cache is empty/poisoned. Remove once workflows use plain apt-get (needs
+# RELEASE_TOKEN with workflow scope). See issue #29.
+[patch.crates-io]
+alsa-sys = { path = "patches/alsa-sys" }
